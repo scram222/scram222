@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scram222</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0b0b0d;
+    color: #eaeaea;
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .cursor-glow {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,34,34,0.12), transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  header {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 150px 20px 100px;
+    background: radial-gradient(circle at 50% 0%, #2a0a0a 0%, #0b0b0d 60%);
+  }
+
+  header h1 {
+    font-size: clamp(3em, 10vw, 6em);
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #fff;
+    animation: dropIn 0.9s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  header h1 span { color: #ff2222; animation: flicker 3s infinite; }
+
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-40px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  header p {
+    color: #777;
+    margin-top: 16px;
+    font-size: 1.05em;
+    animation: fadeUp 0.9s 0.25s both;
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: #ff2222;
+    margin: 40px auto 0;
+    animation: grow 1s 0.5s both;
+  }
+
+  @keyframes grow { from { width: 0; } to { width: 60px; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-btn {
+    display: inline-block;
+    margin-top: 28px;
+    background: #ff2222;
+    color: #fff;
+    padding: 14px 38px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+    animation: fadeUp 0.9s 0.4s both;
+  }
+
+  .header-btn:hover {
+    background: #ff4444;
+    box-shadow: 0 8px 30px rgba(255,34,34,0.4);
+    transform: scale(1.05);
+  }
+
+  .marquee {
+    position: relative; z-index: 1;
+    overflow: hidden;
+    border-top: 1px solid #1f1f22;
+    border-bottom: 1px solid #1f1f22;
+    padding: 14px 0;
+    background: #0e0e10;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+    animation: scroll 18s linear infinite;
+    font-size: 0.85em;
+    letter-spacing: 3px;
+    color: #666;
+  }
+
+  .marquee-track span { color: #ff2222; }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 80px;
+  }
+
+  .tile {
+    background: #141416;
+    border: 1px solid #1f1f22;
+    border-radius: 16px;
+    padding: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .tile.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s, transform 0.6s, background 0.25s, border-color 0.25s;
+  }
+
+  .tile:hover {
+    background: #1a1a1d;
+    border-color: #ff2222;
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255,34,34,0.15);
+  }
+
+  .tile h3 {
+    font-size: 1.05em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .tile p { font-size: 0.92em; color: #8a8a8f; }
+
+  .cta {
+    text-align: center;
+    background: linear-gradient(135deg, #1a0505, #141416);
+    border: 1px solid #2a1010;
+    border-radius: 20px;
+    padding: 70px 30px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .cta.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .cta h2 { font-size: 2em; color: #fff; margin-bottom: 12px; }
+  .cta p { color: #888; margin-bottom: 30px; }
+
+  .btn {
+    display: inline-block;
+    background: #ff2222;
+    color: #fff;
+    padding: 15px 42px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn:hover {
+    background: #ff4444;
+    box-shadow: 0 8px 30px rgba(255,34,34,0.4);
+    transform: scale(1.05);
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: 0.5s;
+  }
+
+  .btn:hover::after { left: 100%; }
+
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 50px 20px;
+    color: #444;
+    font-size: 0.85em;
+  }
+
+  footer span { color: #ff2222; }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<header>
+  <h1>Scram<span>222</span></h1>
+  <p>Заходи. Тут спокойно.</p>
+  <div class="divider"></div>
+  <a class="header-btn" href="https://discord.gg/jQxDRwKJK" target="_blank" rel="noopener">Зайти на сервер</a>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>•</span> Scram222 <span>•</span> Заходи <span>•</span> Тут спокойно <span>•</span> Scram222 <span>•</span> Заходи <span>•</span> Тут спокойно <span>•</span>
+    <span>•</span> Scram222 <span>•</span> Заходи <span>•</span> Тут спокойно <span>•</span> Scram222 <span>•</span> Заходи <span>•</span> Тут спокойно <span>•</span>
+  </div>
+</div>
+
+<main>
+
+  <div class="row">
+    <div class="tile">
+      <h3>Что тут</h3>
+      <p>Обычное место. Люди, правила, инструменты. Без лишних вопросов.</p>
+    </div>
+    <div class="tile">
+      <h3>Как у нас</h3>
+      <p>Без лекций и морали. Делаешь дело — и всё.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tile">
+      <h3>⚡ Быстро</h3>
+      <p>Всё под рукой. Не надо ничего искать.</p>
+    </div>
+    <div class="tile">
+      <h3>🛡️ Тихо</h3>
+      <p>Закрытые каналы, минимум шума.</p>
+    </div>
+    <div class="tile">
+      <h3>🔧 По делу</h3>
+      <p>То, что нужно. Без воды.</p>
+    </div>
+    <div class="tile">
+      <h3>💬 Помогут</h3>
+      <p>Вопросы решаются быстро.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>Заходи</h2>
+    <p>Если знаешь зачем — ты уже знаешь, что делать.</p>
+    <a class="btn" href="https://discord.gg/jQxDRwKJK" target="_blank" rel="noopener">Зайти на сервер</a>
+  </div>
+
+</main>
+
+<footer>
+  Coded by <span>Scram222</span>
+</footer>
+
+<script>
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.tile, .cta').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
